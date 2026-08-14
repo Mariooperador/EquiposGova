@@ -112,8 +112,8 @@ td.r{text-align:right}
    </div>
    <div class="minis">
     <div class="mini">💰 Ingresos<b id="mIng">$0</b></div>
-    <div class="mini">💸 Egresos<b id="mEgr">$0</b></div>
-    <div class="mini">🚚 Servicios realizados<b id="mServ">0</b></div>
+   <div class="mini">💸 Egresos<b id="mnEgr">$0</b></div>
+   <div class="mini">🚚 Servicios realizados<b id="mnServ">0</b></div>
     <div class="mini">📊 Ganancia<b id="mNet">$0</b></div>
    </div>
    <div class="grid2">
@@ -334,8 +334,7 @@ function delFac(id){askDelete(()=>{DB.facturas=DB.facturas.filter(x=>x.id!==id);
 function renderAll(){renderDash();renderServ();renderCli();renderCot();renderFac();renderProd();}
 function renderDash(){const ing=DB.servicios.reduce((a,b)=>a+ +b.valor,0),egr=DB.egresos.reduce((a,b)=>a+ +b.valor,0);
  $('#kIng').textContent=CLP(ing);$('#kEgr').textContent=CLP(egr);$('#kNet').textContent=CLP(ing-egr);
- $('#mIng').textContent=CLP(ing);$('#mEgr').textContent=CLP(egr);$('#mServ').textContent=DB.servicios.length;$('#mNet').textContent=CLP(ing-egr);
- drawBars();drawDonut();}
+ $('#mIng').textContent=CLP(ing);$('#mnEgr').textContent=CLP(egr);$('#mnServ').textContent=DB.servicios.length;$('#mNet').textContent=CLP(ing-egr);
 function renderServ(){const q=($('#q_serv').value||'').toLowerCase();
  const sv=DB.servicios.filter(s=>!q||((s.cliente||'')+' '+(s.destino||'')).toLowerCase().includes(q)).sort((a,b)=>(b.fecha||'').localeCompare(a.fecha||''));
  $('#tblServ').innerHTML=sv.map(s=>'<tr><td>'+fmtF(s.fecha)+'</td><td>'+esc(s.cliente)+'</td><td>'+esc(s.destino)+'</td><td>'+CLP(s.valor)+'</td><td>'+badge(s.estado)+'</td><td><button class="ico" onclick="editServ(\''+s.id+'\')">✏️</button><button class="ico" onclick="delServ(\''+s.id+'\')">🗑</button></td></tr>').join('')||emptyRow(6);
